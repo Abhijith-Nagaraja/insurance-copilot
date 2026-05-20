@@ -17,6 +17,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
 
   const customer = getCustomer(session.customerId)!;
   const policy = getPolicy(customer.policyId)!;
+  const firstName = customer.name.split(" ")[0];
 
   // Approved (either by AI or supervisor override).
   const approved =
@@ -28,7 +29,15 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
       body: `Hi ${customer.name}, unfortunately your plan does not cover this incident. Specifically: ${session.decision.policy_clauses_cited[0] ?? session.decision.reason}. For immediate roadside help, partner services such as AAA, Better World Club, or Allstate Roadside (paid) can usually dispatch within an hour. Questions or appeals: email ${SUPPORT_EMAIL}.`,
       contactEmail: SUPPORT_EMAIL,
     };
-    const next = updateSession(id, { notification, status: "completed" });
+    const closingSpeech = `I'm sorry ${firstName} — based on your plan, this incident isn't covered. I've just texted you the details, including a partner roadside service you can use right away and an email address if you'd like to discuss further. Stay safe out there.`;
+    const next = updateSession(id, {
+      notification,
+      dialog: [
+        ...session.dialog,
+        { role: "assistant", content: closingSpeech, timestamp: Date.now() },
+      ],
+      status: "completed",
+    });
     return NextResponse.json(next);
   }
 
@@ -50,6 +59,20 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     contactEmail: SUPPORT_EMAIL,
   };
 
-  const next = updateSession(id, { nba, notification, status: "completed" });
+  const serviceWord =
+    nba.action === "dispatch_mobile_repair" ? "mobile repair" : "a tow";
+  const closingSpeech = nba.garage
+    ? `Good news ${firstName} — you're covered. I've just texted you the details: ${serviceWord} from ${nba.garage.name}, ETA about ${nba.estimated_eta_minutes} minutes. Hang tight, help is on the way.`
+    : `Good news ${firstName} — you're covered. We couldn't find an approved garage in range, so I've texted you details for a partner roadside service that will be in touch shortly. Stay safe.`;
+
+  const next = updateSession(id, {
+    nba,
+    notification,
+    dialog: [
+      ...session.dialog,
+      { role: "assistant", content: closingSpeech, timestamp: Date.now() },
+    ],
+    status: "completed",
+  });
   return NextResponse.json(next);
 }
