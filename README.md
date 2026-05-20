@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InsureCo Co-Pilot — Prototype
 
-## Getting Started
+AI co-pilot for roadside-assistance claims. Voice intake → grounded coverage check → next-best-action → fake SMS, with a live supervisor panel for ambiguous cases.
 
-First, run the development server:
+Built as a take-home for Scale AI (Engineering Manager case study). See [`docs/PRD.md`](docs/PRD.md) for the product spec and [`docs/decisions/`](docs/decisions/) for the ADRs.
+
+## Setup
 
 ```bash
+cp .env.local.example .env.local       # then paste your ANTHROPIC_API_KEY
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in **Chrome** (Web Speech API support).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo script
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Happy path:** Pick **Maria Chen** (Premium). Click **Talk**. Say: *"My car won't start, I'm on Highway 101 near mile 23, I think it's the battery."* The agent will ask a couple of follow-ups, then auto-approve coverage and dispatch mobile repair.
+2. **Human escalation:** Pick **David Park** (Basic). Click **Talk**. Say: *"I scraped a guardrail. My front bumper is hanging but I can still drive."* The coverage check returns low confidence → supervisor panel becomes active. Approve or deny in the supervisor pane.
+3. **Hard deny:** Pick **Sara Williams** (Standard). Click **Talk**. Say: *"I drove down a fire road in the state park and got stuck."* High-confidence deny citing the off-road exclusion clause; partner referral surfaced in the notification.
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tests cover the verbatim-clause verifier and the next-best-action selector — the two pure-logic components where regressions would silently break the demo.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Single Next.js (App Router) app, TypeScript, Tailwind. Anthropic Claude Sonnet 4.6 server-side with tool-use for structured outputs. Browser Web Speech API for voice. In-memory session store. See [`docs/decisions/`](docs/decisions/).
