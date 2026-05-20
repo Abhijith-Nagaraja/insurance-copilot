@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent / workflow files (not part of the deliverable)
+.claude/
+CLAUDE.md
+docs/plans/
