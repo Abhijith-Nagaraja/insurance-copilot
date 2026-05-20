@@ -86,7 +86,8 @@ caseStudy/
 ## Task 1: Scaffold the Next.js project + git init
 
 **Files:**
-- Create: `package.json`, `tsconfig.json`, `next.config.ts`, `tailwind.config.ts`, `postcss.config.mjs`, `.gitignore`, `.env.local.example`, `app/layout.tsx`, `app/page.tsx`, `app/globals.css`
+- Create: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `.gitignore`, `.env.local.example`, `app/layout.tsx`, `app/page.tsx`, `app/globals.css`
+- Note: Tailwind v4 uses CSS-native config (`@import "tailwindcss";` in `globals.css` + `@tailwindcss/postcss` plugin). No `tailwind.config.ts` file is generated or needed.
 
 - [ ] **Step 1: Initialize Next.js project**
 
