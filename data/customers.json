@@ -1,0 +1,26 @@
+[
+  {
+    "id": "C-001",
+    "name": "Maria Chen",
+    "policyId": "POL-PREMIUM-001",
+    "phone": "+1-555-0101",
+    "email": "maria.chen@example.com",
+    "vehicle": { "make": "Tesla", "model": "Model 3", "year": 2022, "plate": "7XYZ123" }
+  },
+  {
+    "id": "C-002",
+    "name": "David Park",
+    "policyId": "POL-BASIC-001",
+    "phone": "+1-555-0102",
+    "email": "david.park@example.com",
+    "vehicle": { "make": "Honda", "model": "Civic", "year": 2018, "plate": "5ABC456" }
+  },
+  {
+    "id": "C-003",
+    "name": "Sara Williams",
+    "policyId": "POL-STANDARD-001",
+    "phone": "+1-555-0103",
+    "email": "sara.williams@example.com",
+    "vehicle": { "make": "Subaru", "model": "Outback", "year": 2020, "plate": "9DEF789" }
+  }
+]

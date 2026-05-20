@@ -1,0 +1,8 @@
+[
+  { "id": "G-01", "name": "Caltrans Auto", "lat": 37.78, "lng": -122.41, "services": ["tow", "mobile_repair", "battery", "tire"], "hours": "24x7", "approved_by_insurer": true },
+  { "id": "G-02", "name": "Mission Body Shop", "lat": 37.76, "lng": -122.42, "services": ["tow", "bodywork", "tire"], "hours": "9-6", "approved_by_insurer": true },
+  { "id": "G-03", "name": "Bayshore Towing", "lat": 37.74, "lng": -122.40, "services": ["tow"], "hours": "24x7", "approved_by_insurer": true },
+  { "id": "G-04", "name": "Sunset Mobile Mechanic", "lat": 37.75, "lng": -122.49, "services": ["mobile_repair", "battery"], "hours": "24x7", "approved_by_insurer": true },
+  { "id": "G-05", "name": "Peninsula Auto Care", "lat": 37.55, "lng": -122.30, "services": ["tow", "bodywork", "mobile_repair"], "hours": "9-6", "approved_by_insurer": true },
+  { "id": "G-06", "name": "Downtown Quick Tire", "lat": 37.79, "lng": -122.40, "services": ["tire"], "hours": "9-6", "approved_by_insurer": false }
+]
