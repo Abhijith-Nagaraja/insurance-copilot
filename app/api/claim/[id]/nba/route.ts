@@ -26,7 +26,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   if (!approved) {
     const notification = {
       title: "Claim update",
-      body: `Hi ${customer.name}, unfortunately your plan does not cover this incident. Specifically: ${session.decision.policy_clauses_cited[0] ?? session.decision.reason}. For immediate roadside help, partner services such as AAA, Better World Club, or Allstate Roadside (paid) can usually dispatch within an hour. Questions or appeals: email ${SUPPORT_EMAIL}.`,
+      body: `Hi ${customer.name}, unfortunately your plan does not cover this incident. Specifically: ${session.decision.policy_clauses_cited[0] ?? session.decision.reason}. For immediate roadside help, you can reach a paid partner service directly: AAA 1-800-555-0100, Better World Club 1-800-555-0200, or Allstate Roadside 1-800-555-0300. Questions or appeals: email ${SUPPORT_EMAIL}.`,
       contactEmail: SUPPORT_EMAIL,
     };
     const closingSpeech = `I'm sorry ${firstName} — based on your plan, this incident isn't covered. I've just texted you the details, including a partner roadside service you can use right away and an email address if you'd like to discuss further. Stay safe out there.`;
