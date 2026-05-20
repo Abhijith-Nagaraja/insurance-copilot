@@ -25,7 +25,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   if (!approved) {
     const notification = {
       title: "Claim update",
-      body: `Hi ${customer.name}, unfortunately your plan does not cover this incident. Specifically: ${session.decision.policy_clauses_cited[0] ?? session.decision.reason}. If you'd like to discuss further, email ${SUPPORT_EMAIL}.`,
+      body: `Hi ${customer.name}, unfortunately your plan does not cover this incident. Specifically: ${session.decision.policy_clauses_cited[0] ?? session.decision.reason}. For immediate roadside help, partner services such as AAA, Better World Club, or Allstate Roadside (paid) can usually dispatch within an hour. Questions or appeals: email ${SUPPORT_EMAIL}.`,
       contactEmail: SUPPORT_EMAIL,
     };
     const next = updateSession(id, { notification, status: "completed" });
