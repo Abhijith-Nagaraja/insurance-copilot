@@ -17,6 +17,14 @@ export default function CustomerPanel({
   const [listening, setListening] = useState(false);
   const voiceRef = useRef<VoiceSession | null>(null);
   const lastSpokenRef = useRef<string>("");
+  const transcriptRef = useRef<HTMLDivElement | null>(null);
+
+  // Auto-scroll the transcript to the latest turn whenever the dialog changes.
+  useEffect(() => {
+    if (transcriptRef.current) {
+      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
+    }
+  }, [session.dialog, session.status]);
 
   // Lazy-init the voice session in the browser.
   useEffect(() => {
@@ -86,7 +94,7 @@ export default function CustomerPanel({
         </button>
       </header>
 
-      <div className="flex-1 space-y-2 text-sm max-h-80 overflow-y-auto">
+      <div ref={transcriptRef} className="flex-1 space-y-2 text-sm max-h-80 overflow-y-auto">
         {session.dialog.map((t, i) => (
           <div key={i} className={t.role === "user" ? "text-right" : "text-left"}>
             <span
