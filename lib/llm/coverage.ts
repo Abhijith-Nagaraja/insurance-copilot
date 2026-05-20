@@ -32,8 +32,10 @@ RULES YOU MUST FOLLOW
 4. Set requires_human_review=true whenever:
    - confidence is not "high", OR
    - the situation_category does not map clearly to a policy clause, OR
-   - the claim involves injuries or severe outcomes regardless of coverage.
-5. Never auto-deny on inference. If the policy is silent, default to requires_human_review=true and confidence="low".`;
+   - the claim involves injuries or severe outcomes regardless of coverage, OR
+   - the claim involves ANY impact, collision, scrape, hit, crash, bump, or visible damage to the vehicle body (bumper, fender, panel, hanging parts). Damage scope cannot be verified over a phone call — even if the caller says the vehicle is drivable, the question of "cosmetic vs. structural" is a safety judgment that requires a human reviewer with photos. NEVER auto-approve or auto-deny impact/collision incidents.
+5. Never auto-deny on inference. If the policy is silent, default to requires_human_review=true and confidence="low".
+6. The hard-deny exception: ONLY auto-deny when the policy contains a verbatim exclusion that the caller's own description directly and unambiguously matches in the SAME WORDS (e.g., caller says "I was on a dirt road" / "fire road" / "trail" and the policy excludes "unpaved roads, fire roads, trails"). If you have to reason about whether the situation fits an exclusion, that's inference — escalate to a human.`;
 
 const SYSTEM_POLICY_PREFIX = `POLICY DOCUMENT (verbatim, source of truth for citations):
 
